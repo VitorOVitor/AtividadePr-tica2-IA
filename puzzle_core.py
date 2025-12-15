@@ -179,7 +179,6 @@ def greedy(start_state, heuristic_func):
 
 
 if __name__ == "__main__":
-    # Quick smoke test when run directly
     s = generate_random_state()
     print("Random state:", s)
     node, v, g = a_star(s, h_manhattan)

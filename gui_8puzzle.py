@@ -35,20 +35,17 @@ class PuzzleGUI:
         self.ctrl_frame = ttk.Frame(root, padding=10)
         self.ctrl_frame.grid(row=0, column=1, sticky="nw")
 
-        # Start state options
         ttk.Label(self.ctrl_frame, text="Estado inicial:").grid(row=0, column=0, sticky="w")
         self.start_var = tk.StringVar(value="default")
         ttk.Radiobutton(self.ctrl_frame, text="Padrão", variable=self.start_var, value="default").grid(row=1, column=0, sticky="w")
         ttk.Radiobutton(self.ctrl_frame, text="Aleatório", variable=self.start_var, value="random").grid(row=2, column=0, sticky="w")
 
-        # Algorithm selection
         ttk.Label(self.ctrl_frame, text="Algoritmo:").grid(row=3, column=0, sticky="w", pady=(10, 0))
         self.algo_var = tk.StringVar(value="A* (Manhattan)")
         algo_menu = ttk.Combobox(self.ctrl_frame, textvariable=self.algo_var, state="readonly", width=20)
         algo_menu['values'] = ["A* (Manhattan)", "A* (Peças fora do lugar)", "A* (Euclidiana)", "Gulosa (Manhattan)", "BFS"]
         algo_menu.grid(row=4, column=0, sticky="w")
 
-        # Control buttons
         self.start_btn = ttk.Button(self.ctrl_frame, text="Iniciar", command=self.start)
         self.start_btn.grid(row=5, column=0, pady=(10, 0), sticky="we")
 
@@ -66,7 +63,6 @@ class PuzzleGUI:
         self.reset_btn = ttk.Button(self.ctrl_frame, text="Reiniciar/Parar", command=self.reset, state="disabled")
         self.reset_btn.grid(row=8, column=0, sticky="we", pady=(5, 0))
 
-        # Stats
         self.stats_frame = ttk.Frame(root, padding=10)
         self.stats_frame.grid(row=1, column=1, sticky="nw")
         self.time_label = ttk.Label(self.stats_frame, text="Tempo: -")
@@ -81,7 +77,6 @@ class PuzzleGUI:
         self.info_label = ttk.Label(root, text="Status: pronto")
         self.info_label.grid(row=2, column=1, sticky="w", padx=10)
 
-        # Internal
         self.path = []
         self.current = 0
         self.interval_ms = 700
@@ -97,7 +92,6 @@ class PuzzleGUI:
             self.cells[r][c]['text'] = text
 
     def start(self):
-        # disable controls while computing
         self.start_btn['state'] = 'disabled'
         self.info_label['text'] = 'Executando algoritmo...'
         start_state = DEFAULT_STATE if self.start_var.get() == 'default' else generate_random_state()
